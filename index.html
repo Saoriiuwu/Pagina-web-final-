@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ferragamo - El Arte de Caminar Bien</title>
+<style>
+  /* Reset y tipografía */
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Helvetica Neue", Arial, sans-serif; color:#111; background:#fff; line-height:1.6}
+
+  /* HEADER */
+  header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffff;
+  color: #000000;
+  padding: 20px 30px;
+}
+
+.left-row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo img {
+  height: 30px; /* ajusta según el tamaño de tu barra */
+  width: auto;
+  display: block;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icono-header {
+  height: 22px;  /* ajusta según tu diseño */
+  width: auto;
+  cursor: pointer;
+}
+
+  /* SIDE MENU */
+  #sideMenu{position:fixed; left:-280px; top:0; width:280px; height:100%; background:#111; color:#fff; padding-top:70px; transition:left .35s ease; z-index:1300}
+  #sideMenu.open{left:0}
+  #sideMenu a{display:block; color:#fff; padding:14px 22px; text-decoration:none}
+  #sideMenu a:hover{background:#222}
+
+  /* Overlay */
+  #overlay{position:fixed; inset:0; background:rgba(0,0,0,0.4); opacity:0; pointer-events:none; transition:opacity .25s; z-index:1250}
+  #overlay.show{opacity:1; pointer-events:auto}
+
+  /* HERO (imagen grande debajo del header) */
+  .hero{
+    margin-top:0px; /* espacio por el header fijo */
+    width:100%;
+    height:80vh;
+    min-height:520px;
+    display:flex;
+    align-items:flex-end;
+    justify-content:flex-end;
+    background-size:cover;
+    background-position:center;
+    position:relative;
+    color:#fff;
+  }
+  /* texto encima del hero (alineado a la derecha como tu referencia) */
+  .hero .hero-text{
+    padding:28px 48px;
+    text-align:right;
+    backdrop-filter: none;
+  }
+  .hero h2{font-weight:300; font-size:20px; margin-bottom:6px}
+  .hero h1{font-size:46px; font-weight:700; line-height:1; margin:0; background:rgba(248,201,201,0.9); color:#111; display:inline-block; padding:6px 12px}
+
+  /* CONTENEDOR PRINCIPAL */
+  .container{max-width:1200px; margin:0 auto; padding:44px 20px}
+
+  /* SECCIÓN HISTORIA: texto a la izquierda, imagen a la derecha */
+  .historia{
+    display:flex; gap:36px; align-items:flex-start; margin-top:10px; margin-bottom:10px;
+  }
+  .historia .texto{flex:1}
+  .historia h3{font-size:16px; margin-bottom:12px; font-weight:700}
+  .historia p{font-size:15px; text-align:justify; color:#222}
+  .historia .imgwrap{flex:1; text-align:right}
+  .historia .imgwrap img{width:100%; max-width:420px; border-radius:6px; display:inline-block}
+
+  /* VALORES (fondo oscuro) */
+  
+  .valores-section{background:#111; color:#fff; padding:90px 0; margin-top:40px}
+  .valores-container{max-width:1200px; margin:0 auto; padding:0 20px}
+  .valores-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end; /* baja el texto para alinearlo con las imágenes */
+  gap:30px;
+  margin-bottom:20px;   /* reduce el espacio entre el título y las imágenes */
+}
+  .valores-top h2{color:#f8c9c9; font-size:22px; letter-spacing:2px}
+  .valores-grid{
+  display:flex;
+  gap:130px;
+  justify-content:flex-start; /* alinea las imágenes a la izquierda */
+  flex-wrap:wrap;
+}
+  .valor{background:#fff; color:#111; width:300px; border-radius:4px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+  .valor img{width:100%; height:200px; object-fit:cover; display:block}
+  .valor .caption{padding:10px 12px; text-transform:uppercase; font-weight:700; font-size:13px; text-align:center}
+  
+
+  /* FRASE con imagen al costado */
+  .frase-wrap{display:flex; gap:60px; align-items:center; padding:60px 20px}
+  .frase-img{flex:0 0 220px}
+  .frase-img img{width:120%; border-radius:6px}
+  .frase-text{flex:1; text-align:left}
+  .frase-text h1{display:inline-block; background:#ffffff00; padding:12px 18px; font-size:28px; font-weight:600}
+
+  /* NEWSLETTER + FOOTER */
+  footer{background:#fff; padding:36px 20px; border-top:1px solid #e6e6e6}
+  .newsletter{max-width:1200px; margin:0 auto 18px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap}
+  .newsletter .title{font-weight:700}
+  .newsletter form{display:flex; gap:10px; align-items:center}
+  .newsletter input{padding:10px; border:1px solid #ccc; width:260px}
+  .newsletter button{background:#111;color:#fff;border:0;padding:10px 16px;cursor:pointer}
+  .footer-links{max-width:1200px; margin:18px auto 0; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+  .footer-links a{color:#111;text-decoration:none;font-size:14px}
+
+  /* Pequeñas adaptaciones responsive */
+  @media (max-width:980px){
+    .historia{flex-direction:column-reverse; align-items:center}
+    .historia .imgwrap{text-align:center}
+    .frase-wrap{flex-direction:column; text-align:center}
+    .frase-text{text-align:center}
+    .hero{height:46vh}
+    .hero h1{font-size:32px}
+  }
+  @media (max-width:520px){
+    .valor{width:100%}
+    .newsletter input{width:160px}
+    header{padding:0 14px}
+  }
+  .menu-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px; 
+    height: 40px;
+    background-color: transparent; 
+    border: none; /* ¡CLAVE: Elimina el borde del botón! */
+    outline: none; /* ¡CLAVE: Elimina el cuadro al hacer foco! */
+    cursor: pointer;
+    padding: 0;
+    position: relative; /* Necesario para que las líneas se posicionen */
+    z-index: 100;
+}
+
+/* 1. La línea central de la hamburguesa */
+.hamburger-line {
+    display: block; 
+    position: relative; 
+    width: 25px; 
+    height: 2px; 
+    background-color: #000; 
+    border-radius: 1px; 
+}
+
+/* 2. La línea superior (::before) */
+.hamburger-line::before {
+    content: ''; 
+    position: absolute;
+    top: -8px; 
+    left: 0;
+    width: 28px; 
+    height: 2px; 
+    background-color: #000; 
+    border-radius: 1px;
+}
+
+/* 3. La línea inferior (::after) */
+.hamburger-line::after {
+    content: ''; 
+    position: absolute;
+    bottom: -8px; 
+    left: 0;
+    width: 20px; 
+    height: 2px; 
+    background-color: #000; 
+    border-radius: 1px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div id="overlay"></div>
+
+<!-- SIDE MENU -->
+<nav id="sideMenu">
+  <!-- aquí cambiarás href por tus páginas cuando estén disponibles -->
+  <a href="index.html">Acerca de Ferragamo</a>
+  <a href="contacto.html">Contacto y FAQ</a>
+  <a href="guia.html">Guía de Cuidado del Calzado</a>
+  <a href="micuenta.html">Mi Cuenta</a>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <div class="left-row">
+  <button class="menu-icon" id="menuBtn" aria-label="abrir menú">
+    <span class="hamburger-line"></span>
+</button>
+    <!-- Logo -->
+    <div class="logo">
+      <img src="ferragamo1.png" alt="Logo Ferragamo">
+    </div>
+  </div>
+
+  <div class="header-right">
+    <!-- Íconos personalizados -->
+    <img src="lupa.png" alt="lupa" class="icono-header">
+    <img src="contacto.png" alt="contacto" class="icono-header">
+    <img src="corazon.png" alt="Corazon" class="icono-header">
+    <img src="comprar.png" alt="Comprar" class="icono-header">
+  </div>
+</header>
+
+<!-- HERO: imagen grande justo debajo del header -->
+<section class="hero" id="hero"
+  style="background-image: url('historia.png');">
+  <!-- Cambia 'images/hero.jpg' por tu imagen real -->
+  <div class="hero-text">
+  </div>
+</section>
+
+<!-- CONTENIDO PRINCIPAL -->
+<main class="container">
+
+  <!-- HISTORIA: texto + imagen a la derecha -->
+  <section class="historia" id="historia">
+    <div class="texto">
+      <h1>HISTORIA</h1>
+      <p>
+        Nacimos gracias a la pasión y visión de Salvatore Ferragamo, un joven italiano nacido en 1898 en Bonito, al sur de Italia. Desde muy pequeño, Salvatore sintió una profunda fascinación por el arte de crear calzado, y a los 9 años ya había confeccionado su primer par de zapatos. Buscando perfeccionar su talento, estudió la anatomía del pie y viajó a Estados Unidos en la década de 1920. Allí abrió su primera tienda en Hollywood y pronto se ganó el título de “el zapatero de las estrellas”, al diseñar zapatos exclusivos para celebridades como Audrey Hepburn, Marilyn Monroe y Greta Garbo.
+        <br><br>
+        En 1927, regresó a Florencia, donde fundó oficialmente nuestra maison Salvatore Ferragamo. Desde entonces, hemos mantenido viva su filosofía: combinar la artesanía italiana, la innovación y el diseño elegante. Durante las décadas de escasez, Ferragamo fue pionero al usar materiales como el corcho, la rafia y el celofán, demostrando que la creatividad no tiene límites. Tras la partida de Salvatore en 1960, su familia continuó con su legado, expandiendo nuestra marca a nuevas líneas de moda, accesorios y fragancias.
+        <br><br>
+        Hoy seguimos fieles a nuestros valores: la excelencia, la elegancia y la innovación artesanal italiana.
+      </p>
+    </div>
+
+    <div class="imgwrap">
+      <!-- Aquí coloca la imagen lateral de la sección historia (p. ej. la foto en escala de grises que mostraste) -->
+      <img src="histo.png" alt="Imagen historia Ferragamo">
+    </div>
+  </section>
+
+</main>
+
+<!-- VALORES (fondo oscuro) -->
+<section class="valores-section">
+  <div class="valores-container">
+    <div class="valores-top">
+      <div class="valores-titulos">
+        <p class="subtitulo">NUESTROS</p>
+        <h1>VALORES</h1>
+      </div>
+      <h1 class="ferragamo-lateral">FERRAGAMO</h1>
+    </div>
+
+    <div class="valores-grid">
+      <div class="valor">
+        <!-- Imagen: Pasión por la calidad -->
+        <img src="calidad.png" alt="Pasión por la calidad">
+        <div class="caption">PASIÓN POR LA CALIDAD</div>
+      </div>
+
+      <div class="valor">
+        <!-- Imagen: Innovación constante -->
+        <img src="innovacion.png" alt="Innovación constante">
+        <div class="caption">INNOVACIÓN CONSTANTE</div>
+      </div>
+
+      <div class="valor">
+        <!-- Imagen: Sostenibilidad -->
+        <img src="sostenibilidad.png" alt="Sostenibilidad">
+        <div class="caption">SOSTENIBILIDAD</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRASE con imagen al costado -->
+<section class="frase-wrap container">
+  <div class="frase-img">
+    <!-- Aquí coloca la imagen junto a la frase -->
+    <img src="persona.png" alt="Salvatore Ferragamo">
+  </div>
+
+  <div class="frase-text">
+    <h1>“EL ARTE DE CAMINAR BIEN”</h1>
+  </div>
+</section>
+
+<!-- FOOTER (newsletter y enlaces) -->
+<footer>
+  <div class="newsletter">
+    <div class="title">SUSCRÍBETE A NUESTRA NEWSLETTER</div>
+    <form onsubmit="event.preventDefault(); alert('Gracias por suscribirte!');">
+      <input type="email" placeholder="E-mail" required />
+      <button type="submit">SUSCRIBIRSE</button>
+    </form>
+  </div>
+
+  <div class="footer-links">
+    <div>
+      <a href="#">Preguntas frecuentes</a><br>
+      <a href="#">Seguir o devolver tu pedido</a><br>
+      <a href="#">Envíos</a><br>
+      <a href="#">Formas de pago</a>
+    </div>
+    <div>
+      <a href="#">Trabaja en Ferragamo</a><br>
+      <a href="#">Museo</a><br>
+      <a href="#">Sostenibilidad</a><br>
+      <a href="#">Protección de la marca</a>
+    </div>
+  </div>
+
+  <p style="margin-top:18px; color:#777; font-size:13px">© 2025 Salvatore Ferragamo S.P.A. — FNA 02175080840</p>
+</footer>
+
+<script>
+  // abrir/cerrar menú lateral y overlay
+  const menuBtn = document.getElementById('menuBtn');
+  const sideMenu = document.getElementById('sideMenu');
+  const overlay = document.getElementById('overlay');
+
+  function openMenu(){
+    sideMenu.classList.add('open');
+    overlay.classList.add('show');
+  }
+  function closeMenu(){
+    sideMenu.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+
+  menuBtn.addEventListener('click', () => {
+    if(sideMenu.classList.contains('open')) closeMenu(); else openMenu();
+  });
+
+  overlay.addEventListener('click', closeMenu);
+
+  // carga de imagen hero dinámica (solo como ejemplo; cambia la ruta si quieres)
+  // Si prefieres usar <img> en lugar de background-image, dime y lo cambio.
+  // document.getElementById('hero').style.backgroundImage = "url('images/hero.jpg')";
+</script>
+</body>
+</html>

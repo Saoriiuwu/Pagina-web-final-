@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Guías Cuidado Ferragamo</title>
+<style>
+/* ===== ESTILOS BASE ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Helvetica Neue", Arial, sans-serif; color:#111; background:#fff; line-height:1.6}
+
+/* ===== HEADER ===== */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#ffffff;
+  color:#000;
+  padding:20px 30px;
+}
+.left-row {display:flex; align-items:center; gap:15px;}
+.logo img {height:30px; width:auto; display:block;}
+.header-right {display:flex; align-items:center; gap:15px;}
+.icono-header {height:22px; width:auto; cursor:pointer;}
+
+/* ===== MENÚ LATERAL ===== */
+#sideMenu{position:fixed; left:-280px; top:0; width:280px; height:100%; background:#111; color:#fff; padding-top:70px; transition:left .35s ease; z-index:1300}
+#sideMenu.open{left:0}
+#sideMenu a{display:block; color:#fff; padding:14px 22px; text-decoration:none}
+#sideMenu a:hover{background:#222}
+
+/* Overlay */
+#overlay{position:fixed; inset:0; background:rgba(0,0,0,0.4); opacity:0; pointer-events:none; transition:opacity .25s; z-index:1250}
+#overlay.show{opacity:1; pointer-events:auto}
+
+/* ===== ICONO HAMBURGUESA ===== */
+.menu-icon {
+  display:flex; justify-content:center; align-items:center;
+  width:40px; height:40px; background-color:transparent; border:none; outline:none;
+  cursor:pointer; position:relative; z-index:100;
+}
+.hamburger-line {
+  display:block; position:relative; width:25px; height:2px;
+  background-color:#000; border-radius:1px;
+}
+.hamburger-line::before,
+.hamburger-line::after {
+  content:''; position:absolute; left:0; height:2px; background-color:#000; border-radius:1px;
+}
+.hamburger-line::before {top:-8px; width:28px;}
+.hamburger-line::after {bottom:-8px; width:20px;}
+
+/* ===== HERO ===== */
+.guia-hero {
+  position:relative;
+  background:url('guia.png') center/cover no-repeat;
+  height:450px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#fff;
+  text-align:center;
+}
+.guia-hero h1 {
+  font-size:40px;
+  font-weight:600;
+  background:rgba(0,0,0,0.4);
+  padding:10px 20px;
+  border-radius:4px;
+}
+
+/* ===== CONTENIDO PRINCIPAL ===== */
+.guia-container {
+  padding:60px 8%;
+  background:#fff;
+  color:#000;
+}
+
+/* ===== GRID DE GUÍAS ===== */
+.guia-grid {
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:40px;
+  justify-items:center;
+  text-align:center;
+}
+
+.guia-grid-2 {
+  display:flex;
+  justify-content:center;
+  gap:60px;
+  margin-top:40px;
+  flex-wrap:wrap;
+}
+
+.guia-item {
+  max-width:300px;
+}
+
+.guia-item h2 {
+  font-size:15px;
+  text-transform:uppercase;
+  font-weight:600;
+  margin-bottom:10px;
+}
+
+.guia-item img {
+  width:100%;
+  height:auto;
+  border:1px solid #ccc;
+  margin-bottom:12px;
+}
+
+.guia-item p {
+  font-size: 14px;
+  color: #333;
+  text-align: justify;          
+  line-height: 1.8;             
+  text-justify: inter-word;    
+  hyphens: auto;                
+}
+
+.guia-final {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  margin-top: 40px;
+  font-weight: 300;
+  text-shadow: 0.5px 0.5px 0 #00000020;
+}
+
+
+@media (max-width:900px){
+  .guia-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:600px){
+  .guia-grid{grid-template-columns:1fr;}
+  .guia-grid-2{flex-direction:column; align-items:center;}
+}
+
+/* ===== FOOTER ===== */
+footer{background:#fff; padding:36px 20px; border-top:1px solid #e6e6e6}
+.newsletter{max-width:1200px; margin:0 auto 18px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap}
+.newsletter .title{font-weight:700}
+.newsletter form{display:flex; gap:10px; align-items:center}
+.newsletter input{padding:10px; border:1px solid #ccc; width:260px}
+.newsletter button{background:#111;color:#fff;border:0;padding:10px 16px;cursor:pointer}
+.footer-links{max-width:1200px; margin:18px auto 0; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.footer-links a{color:#111;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div id="overlay"></div>
+
+<!-- SIDE MENU -->
+<nav id="sideMenu">
+  <a href="index.html">Acerca de Ferragamo</a>
+  <a href="contacto.html">Contacto y FAQ</a>
+  <a href="guia.html">Guía de Cuidado del Calzado</a>
+  <a href="micuenta.html">Mi Cuenta</a>
+</nav>
+
+<!-- HEADER -->
+<header>
+  <div class="left-row">
+    <button class="menu-icon" id="menuBtn" aria-label="abrir menú">
+      <span class="hamburger-line"></span>
+    </button>
+    <div class="logo">
+      <img src="ferragamo1.png" alt="Logo Ferragamo">
+    </div>
+  </div>
+
+  <div class="header-right">
+    <img src="lupa.png" alt="lupa" class="icono-header">
+    <img src="contacto.png" alt="contacto" class="icono-header">
+    <img src="corazon.png" alt="Corazon" class="icono-header">
+    <img src="comprar.png" alt="Comprar" class="icono-header">
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="guia-hero">
+</section>
+
+<!-- CONTENIDO PRINCIPAL -->
+<section class="guia-container">
+  <div class="guia-grid">
+    <div class="guia-item">
+      <h2>1. Limpieza Regular</h2>
+      <img src="1.png" alt="Limpieza regular">
+      <p>Después de cada uso, elimine el polvo o la suciedad con un paño suave y seco. Para materiales delicados como el ante o la gamuza, use un cepillo especial o una esponja seca.</p>
+    </div>
+
+    <div class="guia-item">
+      <h2>2. Hidratación del Cuero</h2>
+      <img src="2.png" alt="Hidratación del cuero">
+      <p>El cuero natural necesita nutrición. Aplique periódicamente una crema o bálsamo neutro para cuero, con movimientos circulares y suaves, manteniendo el brillo y la flexibilidad del material.</p>
+    </div>
+
+    <div class="guia-item">
+      <h2>3. Protección contra la Humedad</h2>
+      <img src="3.png" alt="Protección contra humedad">
+      <p>Evite exponer los zapatos a la lluvia o al exceso de agua. Si se mojan, deje que se sequen de forma natural, alejados de fuentes de calor directo, y rellénelos con papel para mantener su forma.</p>
+    </div>
+  </div>
+
+  <div class="guia-grid-2">
+    <div class="guia-item">
+      <h2>4. Conservación y Almacenamiento</h2>
+      <img src="4.png" alt="Conservación y almacenamiento">
+      <p>Guarde sus zapatos Ferragamo en un lugar seco y ventilado, dentro de sus bolsas de tela protectoras. Para conservar su estructura, utilice hormas de madera o papel interno.</p>
+    </div>
+
+    <div class="guia-item">
+      <h2>5. Mantenimiento Profesional</h2>
+      <img src="5.png" alt="Mantenimiento profesional">
+      <p>Recomendamos llevar sus zapatos a un servicio de mantenimiento autorizado Ferragamo para cualquier reparación o restauración. Nuestros expertos garantizan el uso de materiales y técnicas originales.</p>
+    </div>
+  </div>
+
+  <div class="guia-final">
+    <h1>CUIDAR SUS ZAPATOS FERRAGAMO ES PROLONGAR SU HISTORIA.</h1>
+    <h3>CADA DETALLE CUENTA PARA PRESERVAR LA ELEGANCIA Y LA ARTESANÍA QUE NOS DISTINGUE.</h3>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="newsletter">
+    <div class="title">SUSCRÍBETE A NUESTRA NEWSLETTER</div>
+    <form onsubmit="event.preventDefault(); alert('Gracias por suscribirte!');">
+      <input type="email" placeholder="E-mail" required />
+      <button type="submit">SUSCRIBIRSE</button>
+    </form>
+  </div>
+
+  <div class="footer-links">
+    <div>
+      <a href="#">Preguntas frecuentes</a><br>
+      <a href="#">Seguir o devolver tu pedido</a><br>
+      <a href="#">Envíos</a><br>
+      <a href="#">Formas de pago</a>
+    </div>
+    <div>
+      <a href="#">Trabaja en Ferragamo</a><br>
+      <a href="#">Museo</a><br>
+      <a href="#">Sostenibilidad</a><br>
+      <a href="#">Protección de la marca</a>
+    </div>
+  </div>
+  <p style="margin-top:18px; color:#777; font-size:13px">© 2025 Salvatore Ferragamo S.P.A. — FNA 02175080840</p>
+</footer>
+
+<script>
+const menuBtn = document.getElementById('menuBtn');
+const sideMenu = document.getElementById('sideMenu');
+const overlay = document.getElementById('overlay');
+
+function openMenu(){sideMenu.classList.add('open');overlay.classList.add('show');}
+function closeMenu(){sideMenu.classList.remove('open');overlay.classList.remove('show');}
+menuBtn.addEventListener('click',()=>{sideMenu.classList.contains('open')?closeMenu():openMenu();});
+overlay.addEventListener('click',closeMenu);
+</script>
+
+</body>
+</html>
+

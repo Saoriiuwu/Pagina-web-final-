@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ferragamo - Mi Cuenta</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Helvetica Neue", Arial, sans-serif;
+      color: #111;
+      background: #fff;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #ffffff;
+      color: #000000;
+      padding: 20px 30px;
+    }
+    .left-row { display: flex; align-items: center; gap: 15px; }
+    .logo img { height: 30px; width: auto; display: block; }
+    .header-right { display: flex; align-items: center; gap: 15px; }
+    .icono-header { height: 22px; width: auto; cursor: pointer; }
+
+    /* MENU ICON */
+    .menu-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px; height: 40px;
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      z-index: 100;
+    }
+    .hamburger-line {
+      display: block;
+      position: relative;
+      width: 25px;
+      height: 2px;
+      background-color: #000;
+      border-radius: 1px;
+    }
+    .hamburger-line::before,
+    .hamburger-line::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      height: 2px;
+      background-color: #000;
+      border-radius: 1px;
+    }
+    .hamburger-line::before { top: -8px; width: 28px; }
+    .hamburger-line::after { bottom: -8px; width: 20px; }
+
+    /* SIDE MENU */
+    #sideMenu {
+      position: fixed;
+      left: -280px;
+      top: 0;
+      width: 280px;
+      height: 100%;
+      background: #111;
+      color: #fff;
+      padding-top: 70px;
+      transition: left .35s ease;
+      z-index: 1300;
+    }
+    #sideMenu.open { left: 0; }
+    #sideMenu a {
+      display: block;
+      color: #fff;
+      padding: 14px 22px;
+      text-decoration: none;
+    }
+    #sideMenu a:hover { background: #222; }
+
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s;
+      z-index: 1250;
+    }
+    #overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* CONTENIDO "MI CUENTA" */
+    .cuenta-container {
+      display: flex;
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      gap: 40px;
+    }
+
+    /* MENÚ LATERAL INTERNO */
+    .menu-lateral {
+      flex: 0 0 220px;
+    }
+    .menu-lateral ul {
+      list-style: none;
+    }
+    .menu-lateral li {
+      margin-bottom: 15px;
+    }
+    .menu-lateral a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 500;
+      display: block;
+      background: #fff;
+      padding: 8px 10px;
+      transition: all 0.3s;
+    }
+    .menu-lateral a:hover {
+      background: #000;
+      color: #fff;
+    }
+    .menu-lateral a.activo {
+      background: #000;
+      color: #fff;
+    }
+
+    /* PERFIL */
+    .contenido-cuenta {
+      flex: 1;
+      transition: opacity 0.3s ease;
+    }
+    .perfil {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .perfil img {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .perfil h1 {
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    /* PRODUCTOS */
+    .productos {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .producto {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .producto img {
+      width: 160px;
+      height: auto;
+      border-radius: 6px;
+    }
+    .info-producto {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .estado {
+      font-weight: 700;
+    }
+    .comprado { color: #007a00; }
+    .proceso { color: #d48a00; }
+
+    .color-dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      margin-left: 5px;
+    }
+
+    /* FORMULARIOS */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      max-width: 400px;
+    }
+    input, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #333;
+    }
+
+    .tarjeta {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 10px;
+      max-width: 420px;
+      background: #fafafa;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #fff;
+      padding: 36px 20px;
+      border-top: 1px solid #e6e6e6;
+      margin-top: 60px;
+    }
+    .newsletter {
+      max-width: 1200px;
+      margin: 0 auto 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .newsletter .title { font-weight: 700; }
+    .newsletter form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .newsletter input {
+      padding: 10px;
+      border: 1px solid #ccc;
+      width: 260px;
+    }
+    .newsletter button {
+      background: #111;
+      color: #fff;
+      border: 0;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+    .footer-links {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #111;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    footer p {
+      margin-top: 18px;
+      color: #777;
+      font-size: 13px;
+      text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- OVERLAY Y MENÚ LATERAL -->
+  <div id="overlay"></div>
+  <nav id="sideMenu">
+    <a href="index.html">Acerca de Ferragamo</a>
+    <a href="contacto.html">Contacto y FAQ</a>
+    <a href="guia.html">Guía de Cuidado del Calzado</a>
+    <a href="micuenta.html">Mi Cuenta</a>
+  </nav>
+
+  <!-- HEADER -->
+  <header>
+    <div class="left-row">
+      <button class="menu-icon" id="menuBtn" aria-label="abrir menú">
+        <span class="hamburger-line"></span>
+      </button>
+      <div class="logo">
+        <img src="ferragamo1.png" alt="Logo Ferragamo">
+      </div>
+    </div>
+    <div class="header-right">
+      <img src="lupa.png" alt="Buscar" class="icono-header">
+      <img src="contacto.png" alt="Contacto" class="icono-header">
+      <img src="corazon.png" alt="Favoritos" class="icono-header">
+      <img src="comprar.png" alt="Carrito" class="icono-header">
+    </div>
+  </header>
+
+  <!-- CONTENIDO MI CUENTA -->
+  <main class="cuenta-container">
+    <aside class="menu-lateral">
+      <ul>
+        <li><a href="#" class="activo" data-section="pedidos">MIS PEDIDOS</a></li>
+        <li><a href="#" data-section="pago">MÉTODO DE PAGO</a></li>
+        <li><a href="#" data-section="direccion">EDITAR DIRECCIÓN</a></li>
+        <li><a href="#" data-section="configuracion">CONFIGURACIÓN DE CUENTA</a></li>
+      </ul>
+    </aside>
+
+    <section class="contenido-cuenta" id="contenido">
+      <!-- Contenido inicial (mis pedidos) -->
+      <div class="perfil">
+        <img src="noo.png" alt="Perfil">
+        <h1>MI CUENTA</h1>
+      </div>
+      <div class="productos">
+        <div class="producto">
+          <img src="zap1.png" alt="Mocasines penny Tramezza Gallery">
+          <div class="info-producto">
+            <span class="estado comprado">COMPRADO</span>
+            <span>Mocasines penny Tramezza Gallery</span>
+            <small>COLOR: <span class="color-dot" style="background:#623b1a;"></span></small>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="zap2.png" alt="Mocasines adorno Gancini">
+          <div class="info-producto">
+            <span class="estado comprado">COMPRADO</span>
+            <span>Mocasines adorno Gancini</span>
+            <small>COLOR: <span class="color-dot" style="background:#3d2a1a;"></span></small>
+          </div>
+        </div>
+        <div class="producto">
+          <img src="zap3.png" alt="Mocasines penny Tramezza Gallery">
+          <div class="info-producto">
+            <span class="estado proceso">EN PROCESO</span>
+            <span>Mocasines penny Tramezza Gallery</span>
+            <small>COLOR: <span class="color-dot" style="background:#000;"></span></small>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="newsletter">
+      <div class="title">SUSCRÍBETE A NUESTRA NEWSLETTER</div>
+      <form onsubmit="event.preventDefault(); alert('Gracias por suscribirte!');">
+        <input type="email" placeholder="E-mail" required />
+        <button type="submit">SUSCRIBIRSE</button>
+      </form>
+    </div>
+    <div class="footer-links">
+      <div>
+        <a href="#">Preguntas frecuentes</a><br>
+        <a href="#">Seguir o devolver tu pedido</a><br>
+        <a href="#">Envíos</a><br>
+        <a href="#">Formas de pago</a>
+      </div>
+      <div>
+        <a href="#">Trabaja en Ferragamo</a><br>
+        <a href="#">Museo</a><br>
+        <a href="#">Sostenibilidad</a><br>
+        <a href="#">Protección de la marca</a>
+      </div>
+    </div>
+    <p>© 2025 Salvatore Ferragamo S.P.A. — FNA 02175080840</p>
+  </footer>
+
+  <script>
+    // MENU LATERAL PRINCIPAL
+    const menuBtn = document.getElementById('menuBtn');
+    const sideMenu = document.getElementById('sideMenu');
+    const overlay = document.getElementById('overlay');
+
+    function openMenu() { sideMenu.classList.add('open'); overlay.classList.add('show'); }
+    function closeMenu() { sideMenu.classList.remove('open'); overlay.classList.remove('show'); }
+
+    menuBtn.addEventListener('click', () => {
+      if (sideMenu.classList.contains('open')) closeMenu();
+      else openMenu();
+    });
+    overlay.addEventListener('click', closeMenu);
+
+    // CONTENIDO DINÁMICO
+    const enlaces = document.querySelectorAll('.menu-lateral a');
+    const contenido = document.getElementById('contenido');
+
+    const secciones = {
+      pedidos: document.getElementById('contenido').innerHTML,
+      pago: `
+        <div class="perfil">
+          <img src="noo.png" alt="Perfil">
+          <h1>MÉTODO DE PAGO 💳</h1>
+        </div>
+        <div class="tarjeta">
+          <h3>Agregar una nueva tarjeta</h3>
+          <form onsubmit="event.preventDefault(); alert('Método de pago guardado correctamente');">
+            <input type="text" placeholder="Nombre en la tarjeta" required>
+            <input type="text" placeholder="Número de tarjeta" maxlength="16" required>
+            <div style="display:flex; gap:10px;">
+              <input type="text" placeholder="MM/AA" maxlength="5" required>
+              <input type="text" placeholder="CVV" maxlength="3" required>
+            </div>
+            <select required>
+              <option value="">Selecciona tipo de tarjeta</option>
+              <option>Visa</option>
+              <option>Mastercard</option>
+              <option>American Express</option>
+            </select>
+            <button type="submit">Guardar método de pago</button>
+          </form>
+        </div>
+      `,
+      direccion: `
+        <div class="perfil">
+          <img src="noo.png" alt="Perfil">
+          <h1>EDITAR DIRECCIÓN 🏠</h1>
+        </div>
+        <div class="tarjeta">
+          <h3>Dirección de envío</h3>
+          <form onsubmit="event.preventDefault(); alert('Dirección actualizada correctamente');">
+            <input type="text" placeholder="Calle y número" required>
+            <input type="text" placeholder="Ciudad" required>
+            <input type="text" placeholder="Código postal" required>
+            <select required>
+              <option value="">Selecciona país</option>
+              <option>México</option>
+              <option>España</option>
+              <option>Argentina</option>
+              <option>Chile</option>
+              <option>Colombia</option>
+            </select>
+            <button type="submit">Guardar dirección</button>
+          </form>
+        </div>
+      `,
+      configuracion: `
+        <div class="perfil">
+          <img src="noo.png" alt="Perfil">
+          <h1>CONFIGURACIÓN DE CUENTA ⚙️</h1>
+        </div>
+        <div class="tarjeta">
+          <h3>Datos personales</h3>
+          <form onsubmit="event.preventDefault(); alert('Configuración actualizada correctamente');">
+            <input type="text" placeholder="Nombre completo" required>
+            <input type="email" placeholder="Correo electrónico" required>
+            <input type="password" placeholder="Nueva contraseña">
+            <label style="display:flex; align-items:center; gap:10px;">
+              <input type="checkbox"> Suscribirme a newsletter
+            </label>
+            <button type="submit">Actualizar cuenta</button>
+          </form>
+        </div>
+      `
+    };
+
+    enlaces.forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        enlaces.forEach(a => a.classList.remove('activo'));
+        link.classList.add('activo');
+        contenido.style.opacity = 0;
+        setTimeout(() => {
+          contenido.innerHTML = secciones[link.dataset.section];
+          contenido.style.opacity = 1;
+        }, 200);
+      });
+    });
+  </script>
+</body>
+</html>
+

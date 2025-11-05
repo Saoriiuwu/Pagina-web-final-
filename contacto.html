@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ferragamo - Preguntas Frecuentes</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    color: #111;
+    background: #fff;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    color: #000;
+    padding: 20px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+  }
+
+  .left-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .logo img {
+    height: 30px;
+    width: auto;
+    display: block;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .icono-header {
+    height: 22px;
+    width: auto;
+    cursor: pointer;
+  }
+
+  .menu-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    padding: 0;
+    position: relative;
+    z-index: 100;
+  }
+
+  .hamburger-line {
+    display: block;
+    position: relative;
+    width: 25px;
+    height: 2px;
+    background-color: #000;
+    border-radius: 1px;
+  }
+
+  .hamburger-line::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 0;
+    width: 30px; 
+    height: 2px;
+    background-color: #000;
+    border-radius: 1px;
+  }
+
+  .hamburger-line::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    width: 25px;
+    height: 2px;
+    background-color: #000;
+    border-radius: 1px;
+  }
+
+  /* SIDE MENU */
+  #sideMenu {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    width: 280px;
+    height: 100%;
+    background: #111;
+    color: #fff;
+    padding-top: 70px;
+    transition: left 0.35s ease;
+    z-index: 1300;
+  }
+
+  #sideMenu.open {
+    left: 0;
+  }
+
+  #sideMenu a {
+    display: block;
+    color: #fff;
+    padding: 14px 22px;
+    text-decoration: none;
+  }
+
+  #sideMenu a:hover {
+    background: #222;
+  }
+
+ 
+  #overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    z-index: 1250;
+  }
+
+  #overlay.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  
+.faq-hero {
+  width: 100%;
+  margin-top: -20px; 
+  background-image: url('zapatosc.png');
+  background-size: cover; 
+  background-repeat: no-repeat;
+  background-position: center top;
+  color: #fff;
+  text-align: center;
+  padding: 120px 40px 300px; 
+  position: relative;
+  min-height: 100vh; 
+}
+
+.faq-hero::before {
+  content: '';
+  position: absolute;
+  inset:0; 
+  background: rgba(0, 0, 0, 0.4); 
+  z-index: 0;
+}
+
+.faq-hero * {
+  position: relative;
+  z-index: 1; 
+}
+  .faq-hero h1 {
+    position: relative;
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 60px;
+    z-index: 1;
+  }
+
+  .faq-container {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    margin: 0 auto;
+    z-index: 1;
+  }
+
+  .faq-item {
+    background: rgba(255, 255, 255, 0.9);
+    color: #111;
+    padding: 18px 25px;
+    margin-bottom: 20px;
+    text-align: left;
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .faq-item h2 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #555;
+  }
+
+  .faq-item p {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    .faq-hero {
+      padding: 60px 15px;
+    }
+
+    .faq-hero h1 {
+      font-size: 30px;
+    }
+
+    .faq-item {
+      padding: 15px;
+    }
+  }
+
+  /* FOOTER */
+  footer {
+    background: #fff;
+    padding: 36px 20px;
+    border-top: 1px solid #e6e6e6;
+  }
+
+  .newsletter {
+    max-width: 1200px;
+    margin: 0 auto 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .newsletter .title {
+    font-weight: 700;
+  }
+
+  .newsletter form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .newsletter input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    width: 260px;
+  }
+
+  .newsletter button {
+    background: #111;
+    color: #fff;
+    border: 0;
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+
+  .footer-links {
+    max-width: 1200px;
+    margin: 18px auto 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: #111;
+    text-decoration: none;
+    font-size: 14px;
+  }
+.faq-item:nth-child(odd) {
+  margin-left: 80px; /* mueve las impares un poco a la derecha */
+}
+
+.faq-item:nth-child(even) {
+  margin-right: 80px; /* mueve las pares un poco a la izquierda */
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 768px) {
+  .faq-item:nth-child(odd),
+  .faq-item:nth-child(even) {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+.contact-section {
+  background: #000;
+  color: #fff;
+  padding: 60px 10%;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+}
+
+.contact-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.contact-container h1 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+}
+
+.contact-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 60px;
+  flex-wrap: wrap;
+}
+
+/* === FORMULARIO === */
+.contact-form {
+  flex: 1;
+  min-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form label {
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 8px;
+  border: none;
+  outline: none;
+  background: #fff;
+  color: #000;
+  font-size: 14px;
+}
+
+.contact-form textarea {
+  resize: none;
+}
+
+.send-btn {
+  width: 100px;
+  padding: 8px 0;
+  background: #111;
+  color: #fff;
+  border: 1px solid #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 5px;
+}
+
+.send-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* === REDES SOCIALES === */
+.contact-social {
+  flex: 1;
+  min-width: 260px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px;
+  justify-items: center;
+  align-items: center;
+}
+
+.social-item {
+  text-align: center;
+}
+
+.social-icon-wrapper {
+  width: 110px;
+  height: 110px;
+  background: #ffffff00;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s ease;
+}
+
+.social-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+}
+
+.social-item:hover .social-icon-wrapper {
+  transform: scale(1.05);
+}
+
+.social-item span {
+  display: block;
+  margin-top: 8px;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .contact-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-social {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+.h1{font-family: 'COPRGTB', sans-serif;
+    font-size: 2.5rem;}
+</style>
+</head>
+
+<body>
+
+<div id="overlay"></div>
+
+<nav id="sideMenu">
+  <a href="index.html">Acerca de Ferragamo</a>
+  <a href="contacto.html">Contacto y FAQ</a>
+  <a href="guia.html">Guía de Cuidado del Calzado</a>
+  <a href="micuenta.html">Mi Cuenta</a>
+</nav>
+
+<header>
+  <div class="left-row">
+    <button class="menu-icon" id="menuBtn" aria-label="abrir menú">
+      <span class="hamburger-line"></span>
+    </button>
+    <div class="logo">
+      <img src="ferragamo1.png" alt="Logo Ferragamo">
+    </div>
+  </div>
+
+  <div class="header-right">
+    <img src="lupa.png" alt="Buscar" class="icono-header">
+    <img src="contacto.png" alt="Contacto" class="icono-header">
+    <img src="corazon.png" alt="Favoritos" class="icono-header">
+    <img src="comprar.png" alt="Carrito" class="icono-header">
+  </div>
+</header>
+
+
+<main class="faq-hero">
+  <h1>PREGUNTAS FRECUENTES <span class="subtitulo">subtitulo</span></h1>
+  <div class="faq-container">
+    <div class="faq-item">
+      <h2>1. ¿CÓMO PUEDO SABER SI UN PRODUCTO FERRAGAMO ES AUTÉNTICO?</h2>
+      <p>Los productos originales de Ferragamo se venden únicamente a través de nuestras tiendas oficiales, sitio web o distribuidores autorizados. Cada artículo incluye un número de serie y materiales de alta calidad que reflejan nuestra identidad artesanal.</p>
+    </div>
+
+    <div class="faq-item">
+      <h2>2. ¿Ferragamo ofrece servicio de reparación o mantenimiento?</h2>
+      <p>Sí. Ofrecemos un servicio de reparación y restauración para prolongar la vida de sus productos Ferragamo. Este servicio está disponible en tiendas seleccionadas y a través de nuestro centro de atención al cliente.</p>
+    </div>
+
+    <div class="faq-item">
+      <h2>3. ¿Qué tipo de materiales utiliza Ferragamo en sus productos?</h2>
+      <p>Usamos cuero italiano de la más alta calidad y materiales sostenibles seleccionados cuidadosamente. Nuestro compromiso con la innovación y la responsabilidad ambiental guía cada paso del proceso de producción.</p>
+    </div>
+
+    <div class="faq-item">
+      <h2>4. ¿Puedo devolver o cambiar un producto comprado en línea?</h2>
+      <p>Aceptamos devoluciones dentro de un plazo determinado, siempre que el producto esté en perfectas condiciones. Las políticas pueden variar según el país; los detalles se encuentran en nuestra sección de Políticas de Devolución.</p>
+    </div>
+  </div>
+<section class="contact-section">
+  <div class="contact-container">
+    <h1>CONTÁCTANOS</h1>
+
+    <div class="contact-content">
+      <!-- FORMULARIO -->
+      <form class="contact-form">
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" name="nombre">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email">
+
+        <label for="pais-ciudad">País - Ciudad</label>
+        <input type="text" id="pais-ciudad" name="pais-ciudad">
+
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="6"></textarea>
+
+        <button type="submit" class="send-btn">Enviar</button>
+      </form>
+
+      <!-- REDES SOCIALES -->
+      <div class="contact-social">
+        <div class="social-item">
+          <div class="social-icon-wrapper">
+            <img src="instagram.png" alt="Instagram" class="social-icon">
+          </div>
+          <span>Instagram</span>
+        </div>
+
+        <div class="social-item">
+          <div class="social-icon-wrapper">
+            <img src="tuiter.png" alt="Twitter" class="social-icon">
+          </div>
+          <span>Twitter</span>
+        </div>
+
+        <div class="social-item">
+          <div class="social-icon-wrapper">
+            <img src="facebook.png" alt="Facebook" class="social-icon">
+          </div>
+          <span>Facebook</span>
+        </div>
+
+        <div class="social-item">
+          <div class="social-icon-wrapper">
+            <img src="email.png" alt="Email" class="social-icon">
+          </div>
+          <span>Email</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+
+<!-- El resto de la página (fondo blanco normal) -->
+<footer>
+  <div class="newsletter">
+    <div class="title">SUSCRÍBETE A NUESTRA NEWSLETTER</div>
+    <form onsubmit="event.preventDefault(); alert('Gracias por suscribirte!');">
+      <input type="email" placeholder="E-mail" required />
+      <button type="submit">SUSCRIBIRSE</button>
+    </form>
+  </div>
+
+  <div class="footer-links">
+    <div>
+      <a href="#">Preguntas frecuentes</a><br>
+      <a href="#">Seguir o devolver tu pedido</a><br>
+      <a href="#">Envíos</a><br>
+      <a href="#">Formas de pago</a>
+    </div>
+    <div>
+      <a href="#">Trabaja en Ferragamo</a><br>
+      <a href="#">Museo</a><br>
+      <a href="#">Sostenibilidad</a><br>
+      <a href="#">Protección de la marca</a>
+    </div>
+  </div>
+ <p style="margin-top:18px; color:#777; font-size:13px">© 2025 Salvatore Ferragamo S.P.A. — FNA 02175080840</p>
+</footer>
+
+<script>
+  const menuBtn = document.getElementById('menuBtn');
+  const sideMenu = document.getElementById('sideMenu');
+  const overlay = document.getElementById('overlay');
+
+  function openMenu() {
+    sideMenu.classList.add('open');
+    overlay.classList.add('show');
+  }
+
+  function closeMenu() {
+    sideMenu.classList.remove('open');
+    overlay.classList.remove('show');
+  }
+
+  menuBtn.addEventListener('click', () => {
+    if (sideMenu.classList.contains('open')) closeMenu(); else openMenu();
+  });
+
+  overlay.addEventListener('click', closeMenu);
+</script>
+</body>
+</html>

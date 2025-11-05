@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Día del Padre - Ferragamo</title>
+<link rel="icon" type="image/png" href="../img/logo_icon.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="catalog.css">
+<style>
+  /* Estilos específicos para Día del Padre */
+  .father-day-hero {
+    background: linear-gradient(135deg, #2c1810 0%, #4a2c1a 100%);
+    color: #fff;
+    padding: 120px 0 80px 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .father-day-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('../img/father-day-bg.jpg') center/cover;
+    opacity: 0.3;
+    z-index: 1;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .father-day-hero h1 {
+    font-size: 4.5rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    font-weight: bold;
+    margin-bottom: 30px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+
+  .hero-subtitle {
+    font-size: 1.8rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+
+  .hero-description {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+    opacity: 0.8;
+  }
+
+  .cta-button {
+    display: inline-block;
+    background: #c49b63;
+    color: #fff;
+    padding: 18px 40px;
+    font-size: 1.1rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 0;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .cta-button:hover {
+    background: #b8875a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(196, 155, 99, 0.4);
+  }
+
+  /* Sección de Banner Promocional */
+  .promo-banner {
+    background: #fff;
+    padding: 60px 0;
+    text-align: center;
+  }
+
+  .promo-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .promo-badge {
+    display: inline-block;
+    background: #c49b63;
+    color: #fff;
+    padding: 12px 30px;
+    border-radius: 0;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .promo-title {
+    font-size: 2.8rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  .promo-description {
+    font-size: 1.3rem;
+    color: #666;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+    line-height: 1.6;
+  }
+
+  /* Carrusel de Imágenes */
+  .carousel-section {
+    background: #f8f9fa;
+    padding: 80px 0;
+  }
+
+  .carousel-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .carousel-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    color: #333;
+    margin-bottom: 50px;
+    font-weight: bold;
+  }
+
+  .carousel-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+  }
+
+  .carousel-item {
+    background: #fff;
+    border-radius: 0;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+  }
+
+  .carousel-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+  }
+
+  .carousel-image {
+    width: 100%;
+    height: 300px;
+    background: #e9ecef;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .carousel-content {
+    padding: 25px;
+  }
+
+  .carousel-content h3 {
+    font-size: 1.4rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+
+  .carousel-content p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  /* Sección de Productos Curados */
+  .curated-products {
+    padding: 80px 0;
+    background: #fff;
+  }
+
+  .products-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  .products-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  .products-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 50px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+  }
+
+  .product-card {
+    background: #fff;
+    border: 2px solid #f0f0f0;
+    border-radius: 0;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+
+  .product-card:hover {
+    border-color: #c49b63;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  }
+
+  .product-image {
+    width: 100%;
+    height: 220px;
+    background: #f8f9fa;
+    border-radius: 0;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    font-family: 'COPRGTB', Arial, sans-serif;
+  }
+
+  .product-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #c49b63;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 0;
+    font-size: 0.8rem;
+    font-weight: bold;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .product-card h3 {
+    font-size: 1.3rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    color: #333;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+
+  .product-price {
+    font-size: 1.4rem;
+    color: #c49b63;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+
+  .product-description {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .add-to-cart {
+    background: #333;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 0;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .add-to-cart:hover {
+    background: #c49b63;
+    transform: translateY(-1px);
+  }
+
+  /* Sección de Historia Emotiva */
+  .emotional-story {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 100px 0;
+  }
+
+  .story-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .story-title {
+    font-size: 3rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    color: #333;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+
+  .story-content {
+    font-size: 1.3rem;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 40px;
+    font-style: italic;
+  }
+
+  .story-quote {
+    background: #fff;
+    padding: 40px;
+    border-radius: 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin: 40px 0;
+    border-left: 5px solid #c49b63;
+  }
+
+  .story-quote blockquote {
+    font-size: 1.5rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .story-author {
+    font-weight: bold;
+    color: #c49b63;
+    font-family: 'COPRGTB', Arial, sans-serif;
+  }
+
+  /* Newsletter y Ofertas Especiales */
+  .newsletter-section {
+    background: #000000;
+    color: #fff;
+    padding: 80px 0;
+  }
+
+  .newsletter-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .newsletter-title {
+    font-size: 2.5rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    margin-bottom: 20px;
+    font-weight: bold;
+  }
+
+  .newsletter-description {
+    font-size: 1.2rem;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    line-height: 1.6;
+  }
+
+  .newsletter-form {
+    display: flex;
+    max-width: 500px;
+    margin: 0 auto 30px auto;
+    gap: 15px;
+  }
+
+  .newsletter-input {
+    flex: 1;
+    padding: 15px 20px;
+    border: none;
+    border-radius: 0;
+    font-size: 1rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+  }
+
+  .newsletter-button {
+    background: #c49b63;
+    color: #fff;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 0;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+  }
+
+  .newsletter-button:hover {
+    background: #b8875a;
+  }
+
+  .free-shipping {
+    background: #c49b63;
+    padding: 15px 30px;
+    border-radius: 0;
+    font-weight: bold;
+    margin-top: 20px;
+    display: inline-block;
+  }
+
+  /* Pop-up Styles */
+  .popup-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .popup-overlay.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .popup-content {
+    background: #fff;
+    border-radius: 0;
+    padding: 0;
+    position: relative;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow: hidden;
+    animation: slideIn 0.4s ease;
+  }
+
+  .popup-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    z-index: 10000;
+    transition: all 0.3s ease;
+  }
+
+  .popup-close:hover {
+    background: rgba(0, 0, 0, 0.9);
+    transform: scale(1.1);
+  }
+
+  .popup-image {
+    width: 100%;
+    height: 400px;
+    background: linear-gradient(135deg, #c49b63 0%, #333 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.5rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    text-align: center;
+    padding: 40px;
+  }
+
+  .popup-text {
+    padding: 30px;
+    text-align: center;
+  }
+
+  .popup-text h3 {
+    font-size: 2rem;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: bold;
+  }
+
+  .popup-text p {
+    color: #666;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+  }
+
+  .popup-cta {
+    background: #c49b63;
+    color: #fff;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 0;
+    font-family: 'COPRGTB', Arial, sans-serif;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .popup-cta:hover {
+    background: #b8875a;
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .father-day-hero h1 {
+      font-size: 3rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.4rem;
+    }
+
+    .newsletter-form {
+      flex-direction: column;
+    }
+
+    .carousel-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .products-grid {
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Pop-up de Entrada -->
+<div id="entryPopup" class="popup-overlay">
+  <div class="popup-content">
+    <button class="popup-close" onclick="closePopup()">&times;</button>
+    <div class="popup-image">
+      <img src="dia del padre promocional.png" alt="Día del Padre - Oferta Especial" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+    <div class="popup-text">
+      <h3>¡Celebra el Día del Padre!</h3>
+      <p>Descubre nuestra colección especial de zapatos de lujo, perfectos para regalar al hombre más importante de tu vida.</p>
+      <button class="popup-cta" onclick="closePopup()">Ver Colección</button>
+    </div>
+  </div>
+</div>
+
+<!-- OVERLAY DEL MENÚ -->
+<div class="menu-overlay" id="menu-overlay">
+  <nav class="menu" id="menu">
+    <div class="menu-content">
+      <div class="menu-image">
+        <img id="menu-photo" src="../img/mocasin.jpg" alt="Imagen de sección">
+      </div>
+      <ul class="menu-links">
+        <li data-img="../img/mocasin.jpg"><a href="catalog-mocasines.html">MOCASINES</a></li>
+        <li data-img="../img/zapatosdevestir.jpg"><a href="catalog-vestir.html">ZAPATOS DE VESTIR</a></li>
+        <li data-img="../img/oxford.jpg"><a href="catalog-oxford.html">OXFORD</a></li>
+        <li data-img="../img/tramezza.jpg"><a href="catalog-tramezza.html">TRAMEZZA</a></li>
+        <li data-img="../img/monkstrap.jpg"><a href="catalog-monkstrap.html">MONKSTRAPS</a></li>
+      </ul>
+    </div>
+  </nav>
+</div>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-container">
+    <div class="menu-icon" id="menu-toggle">
+      <span class="hamburger"></span>
+      <a href="index.html" class="logo-link">
+        <span class="logo">FERRAGAMO</span>
+      </a>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="header-nav-links">
+      <div class="history-link">
+        <a href="nuestra-historia.html" class="history-text">Nuestra Historia</a>
+      </div>
+      <div class="contact-link">
+        <a href="contacto.html" class="contact-text">Contacto y FAQ</a>
+      </div>
+      <div class="care-link">
+        <a href="guia.html" class="care-text">Cuidado del Calzado</a>
+      </div>
+      <div class="father-day-link">
+        <a href="dia-del-padre.html" class="father-day-text">Día del Padre</a>
+      </div>
+    </div>
+
+    <div class="header-icons">
+      <i class="fas fa-search"></i>
+      <div class="wishlist-icon-container" onclick="window.location.href='wishlist.html'">
+        <i class="far fa-heart"></i>
+        <span class="wishlist-count" id="wishlist-count">0</span>
+      </div>
+      <i class="far fa-user" onclick="window.location.href='micuenta.html'" style="cursor: pointer;"></i>
+      <div class="cart-icon-container" onclick="window.location.href='cart.html'">
+        <i class="fas fa-shopping-bag"></i>
+        <span class="cart-count" id="cart-count"></span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="father-day-hero">
+  <div class="hero-content">
+    <h1>Día del Padre</h1>
+    <p class="hero-subtitle">Regalos Excepcionales para Hombres Excepcionales</p>
+    <p class="hero-description">
+      Celebra al hombre más importante de tu vida con nuestra colección exclusiva de zapatos de lujo. 
+      Cada par cuenta una historia de elegancia, tradición y amor paternal.
+    </p>
+    <a href="#productos-curados" class="cta-button">Descubrir Regalos</a>
+  </div>
+</section>
+
+<!-- BANNER PROMOCIONAL -->
+<section class="promo-banner">
+  <div class="promo-content">
+    <div class="promo-badge">Oferta Especial</div>
+    <h2 class="promo-title">Envío Gratuito en Todos los Pedidos</h2>
+    <p class="promo-description">
+      Durante el mes del Día del Padre, disfruta de envío gratuito en toda nuestra colección. 
+      Porque los mejores regalos merecen llegar con la máxima elegancia.
+    </p>
+  </div>
+</section>
+
+<!-- CARRUSEL DE IMÁGENES -->
+<section class="carousel-section">
+  <div class="carousel-container">
+    <h2 class="carousel-title">Momentos Padre e Hijo</h2>
+    <div class="carousel-grid">
+      <div class="carousel-item">
+        <div class="carousel-image">
+          <img src="herencia padre e hijo.jpg" alt="Tradición Familiar" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="carousel-content">
+          <h3>Tradición Familiar</h3>
+          <p>Historias que se transmiten de generación en generación, donde cada paso cuenta y cada zapato tiene su propia narrativa de elegancia.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="carousel-image">
+          <img src="zapatos y padre grandes.png" alt="Elegancia Heredada" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="carousel-content">
+          <h3>Elegancia Heredada</h3>
+          <p>El arte de vestir bien se aprende desde pequeño, observando a ese hombre que siempre supo cómo presentarse al mundo con distinción.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <div class="carousel-image">
+          <img src="caminar bebe y padre.jpg" alt="Pasos Juntos" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <div class="carousel-content">
+          <h3>Pasos Juntos</h3>
+          <p>Los momentos más preciados son aquellos caminando lado a lado, compartiendo experiencias y creando memorias que durarán toda la vida.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTOS CURADOS -->
+<section id="productos-curados" class="curated-products">
+  <div class="products-container">
+    <h2 class="products-title">Regalos Perfectos para Papá</h2>
+    <p class="products-subtitle">
+      Una selección especial de nuestros zapatos más elegantes, ideales para sorprender al hombre que lo merece todo.
+    </p>
+    
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-badge">Best Seller</div>
+        <div class="product-image">
+          <img src="producto1.png" alt="Oxford Heritage" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <h3>Oxford Heritage</h3>
+        <div class="product-price">€920.00</div>
+        <p class="product-description">
+          Elegancia atemporal en cuero italiano premium. El regalo perfecto para el padre que aprecia la tradición y la calidad.
+        </p>
+        <button class="add-to-cart">Añadir al Carrito</button>
+      </div>
+
+      <div class="product-card">
+        <div class="product-badge">Exclusivo</div>
+        <div class="product-image">
+          <img src="producto2.png" alt="Mocasín Professional" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <h3>Mocasín Professional</h3>
+        <div class="product-price">€1,380.00</div>
+        <p class="product-description">
+          Sofisticación y comodidad en cada paso. Ideal para el padre moderno que valora el estilo y la funcionalidad.
+        </p>
+        <button class="add-to-cart">Añadir al Carrito</button>
+      </div>
+
+      <div class="product-card">
+        <div class="product-badge">Premium</div>
+        <div class="product-image">
+          <img src="producto3.png" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+        <h3>Monkstrap Signature</h3>
+        <div class="product-price">€1,250.00</div>
+        <p class="product-description">
+          Distinción en cada detalle. Para el padre que siempre ha sido tu ejemplo de elegancia y buen gusto.
+        </p>
+        <button class="add-to-cart">Añadir al Carrito</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA EMOTIVA -->
+<section class="emotional-story">
+  <div class="story-container">
+    <h2 class="story-title">Más que un Regalo, una Conexión</h2>
+    <p class="story-content">
+      Los zapatos Ferragamo no son solo un accesorio; son el símbolo de los valores que un padre transmite: 
+      la importancia de la calidad, el respeto por la tradición y la elegancia en cada paso de la vida.
+    </p>
+    
+    <div class="story-quote">
+      <blockquote>
+        "Mi padre siempre me dijo que un hombre se juzga por sus zapatos. 
+        Con Ferragamo, cada paso es un legado de elegancia que pasa de padre a hijo."
+      </blockquote>
+      <div class="story-author">— Alessandro Rossi, Cliente Ferragamo</div>
+    </div>
+
+    <p class="story-content">
+      En cada par de zapatos Ferragamo vive la historia de generaciones de maestros artesanos, 
+      la misma dedicación que un padre pone en guiar a sus hijos hacia la excelencia.
+    </p>
+  </div>
+</section>
+
+<!-- NEWSLETTER Y OFERTAS -->
+<section class="newsletter-section">
+  <div class="newsletter-container">
+    <h2 class="newsletter-title">No Te Pierdas Nuestras Ofertas Especiales</h2>
+    <p class="newsletter-description">
+      Suscríbete a nuestro newsletter y sé el primero en conocer nuestras promociones exclusivas, 
+      nuevos lanzamientos y eventos especiales.
+    </p>
+    
+    <form class="newsletter-form">
+      <input type="email" class="newsletter-input" placeholder="Tu correo electrónico" required>
+      <button type="submit" class="newsletter-button">Suscribirse</button>
+    </form>
+    
+    <div class="free-shipping">
+      🚚 ENVÍO GRATUITO EN PEDIDOS SUPERIORES A €500
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-container">
+    
+    <!-- Columna 1: Newsletter -->
+    <div class="newsletter">
+      <h3>SUSCRÍBETE A NUESTRA NEWSLETTER</h3>
+      <form>
+        <input type="email" placeholder="E-MAIL" required>
+        <button type="submit">SUSCRIBIRSE</button>
+      </form>
+      <p class="privacy-text">
+        Al registrarte, aceptas nuestra Política de privacidad.<br>
+        Este sitio está protegido por reCAPTCHA y se aplican la Política de privacidad y los Términos de servicio de Google.
+      </p><br>
+
+      <div class="social-icons">
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-tiktok"></i>
+        <i class="fab fa-x-twitter"></i>
+        <i class="fab fa-youtube"></i>
+        <i class="fab fa-facebook"></i>
+      </div>
+    </div>
+
+    <!-- Columna 2: Enlaces -->
+    <div class="footer-links">
+      <div class="links-left">
+        <p>Contáctanos</p>
+        <p>Preguntas frecuentes</p>
+        <p>Seguir o devolver tu pedido</p>
+        <p>Envíos</p>
+        <p>Devoluciones y reembolsos</p>
+        <p>Formas de pago</p>
+        <p>Servicios</p>
+        <p>Guía de tallas</p>
+        <p>Encuentra una boutique</p>
+      </div>
+
+      <div class="links-right">
+        <p>Grupo</p>
+        <p>Trabaja en Ferragamo</p>
+        <p>Sostenibilidad</p>
+        <p>Museo</p>
+        <p>Aviso legal y Política de privacidad</p>
+        <p>Configuración de las cookies</p>
+        <p>Protección de la marca</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    2025© Salvatore Ferragamo S.P.A. — P.IVA 02175200480
+  </div>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</footer>
+
+<script src="menu.js"></script>
+<script src="wishlist.js"></script>
+<script src="cart.js"></script>
+<script>
+// Smooth scroll
+document.documentElement.style.scrollBehavior = 'smooth';
+
+// Mostrar pop-up al cargar la página
+window.addEventListener('load', function() {
+  setTimeout(function() {
+    document.getElementById('entryPopup').classList.add('show');
+  }, 1000); // Aparece después de 1 segundo
+});
+
+// Cerrar pop-up
+function closePopup() {
+  document.getElementById('entryPopup').classList.remove('show');
+}
+
+// Cerrar pop-up al hacer clic fuera del contenido
+document.getElementById('entryPopup').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closePopup();
+  }
+});
+
+// Newsletter form
+document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  alert('¡Gracias por suscribirte! Te mantendremos informado sobre nuestras ofertas especiales del Día del Padre.');
+});
+
+// Add to cart buttons
+document.querySelectorAll('.add-to-cart').forEach(button => {
+  button.addEventListener('click', function() {
+    alert('Producto añadido al carrito. ¡Perfecto regalo para el Día del Padre!');
+  });
+});
+
+// CTA Button scroll
+document.querySelector('.cta-button').addEventListener('click', function(e) {
+  e.preventDefault();
+  document.getElementById('productos-curados').scrollIntoView({
+    behavior: 'smooth'
+  });
+});
+
+console.log('Página del Día del Padre cargada correctamente');
+</script>
+
+</body>
+</html>
